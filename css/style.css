@@ -10,3 +10,20 @@ main{
     background: black;
     color: white;
 }
+.state{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 10px;
+    padding: 8px;
+    vertical-align: middle;
+}
+.state-inProgress{
+    background: yellow;
+}
+.state-Completed{
+    background: rgb(42, 218, 42);
+}
+.state-create{
+    background: rgb(41, 143, 184);
+}
