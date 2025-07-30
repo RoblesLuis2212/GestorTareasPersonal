@@ -48,13 +48,26 @@ const crearTarea = (e) => {
 };
 
 const agregarTarea = (itemTarea, fila) => {
+  let claseEstado = "";
+  switch (itemTarea.estado) {
+    case "creada":
+      claseEstado = "state-create";
+      break;
+    case "en progreso":
+      claseEstado = "state-inProgress";
+      break;
+    case "completada":
+      claseEstado = "state-Completed";
+      break;
+  }
+
   tbody.innerHTML += `
   <tr>
                 <th scope="row">${fila}</th>
                 <td>${itemTarea.descripcion}</td>
                 <td>
                   ${itemTarea.estado}
-                  <div class="state state-create"></div>
+                  <div class="state ${claseEstado}"></div>
                 </td>
                 <td>${itemTarea.fecha}</td>
                 <td>${itemTarea.fecha}</td>
