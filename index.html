@@ -59,14 +59,15 @@
     </header>
     <main>
       <section class="container mt-3 border border-black">
-        <form>
+        <form id="formTarea">
           <div class="d-flex">
             <input
               type="text"
               class="form-control"
               placeholder="Agregue una tarea"
+              id="inputTarea"
             />
-            <button class="btn btn-agregar ms-1">Agregar</button>
+            <button type="submit" class="btn btn-agregar ms-1">Agregar</button>
           </div>
         </form>
         <div class="table-responsive">
@@ -81,8 +82,8 @@
                 <th scope="col">Acciones</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
+            <tbody id="tablaTareas">
+              <!-- <tr>
                 <th scope="row">1</th>
                 <td>Mark</td>
                 <td>
@@ -102,49 +103,7 @@
                     <i class="bi bi-trash-fill"></i>
                   </button>
                 </td>
-              </tr>
-              <tr>
-                <th scope="row">2</th>
-                <td>Jacob</td>
-                <td>
-                  Completada
-                  <div class="state state-Completed"></div>
-                </td>
-                <td>@fat</td>
-                <td>@fat</td>
-                <td>
-                  <button class="btn btn-success">
-                    <i class="bi bi-check-all"></i>
-                  </button>
-                  <button class="btn btn-primary">
-                    <i class="bi bi-pencil-square"></i>
-                  </button>
-                  <button class="btn btn-danger">
-                    <i class="bi bi-trash-fill"></i>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">3</th>
-                <td>John</td>
-                <td>
-                  Creada
-                  <div class="state state-create"></div>
-                </td>
-                <td>Doe</td>
-                <td>@social</td>
-                <td>
-                  <button class="btn btn-success">
-                    <i class="bi bi-check-all"></i>
-                  </button>
-                  <button class="btn btn-primary">
-                    <i class="bi bi-pencil-square"></i>
-                  </button>
-                  <button class="btn btn-danger">
-                    <i class="bi bi-trash-fill"></i>
-                  </button>
-                </td>
-              </tr>
+              </tr> -->
             </tbody>
           </table>
         </div>
