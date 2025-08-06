@@ -78,7 +78,9 @@ const agregarTarea = (itemTarea, fila) => {
                   <button class="btn btn-primary">
                     <i class="bi bi-pencil-square"></i>
                   </button>
-                  <button class="btn btn-danger">
+                  <button class="btn btn-danger"
+                  onclick="borrarTarea('${itemTarea.id}')"
+                  >
                     <i class="bi bi-trash-fill"></i>
                   </button>
                 </td>
@@ -89,6 +91,39 @@ const agregarTarea = (itemTarea, fila) => {
 const guardarLocalStorage = () => {
   localStorage.setItem("tareaKey", JSON.stringify(tareas));
 };
+
+window.borrarTarea = (id) => {
+  Swal.fire({
+    title: "¿Estas seguro de eliminar la tarea?",
+    text: "Esta accion no se puede revertir!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Eliminar",
+    cancelButtonText: "Cancelar",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      //Aqui se agrega la logica para borrar
+      //Buscar en que posicion esta el elemento
+      const indiceTarea = tareas.findIndex((tarea) => tarea.id == id);
+      //Borrar el elemento con splice
+      tareas.splice(indiceTarea, 1);
+      //Actualizar local storage
+      guardarLocalStorage();
+      //Actualizar la tabla
+      tbody.children[indiceTarea].remove();
+      //Actualizar los elementos del array
+      Swal.fire({
+        title: "Proceso completado",
+        text: "La tarea fue eliminado corractamente.",
+        icon: "success",
+      });
+    }
+  });
+};
 //Agregamos manejadores de eventos
 formTarea.addEventListener("submit", crearTarea);
 mostrarTareas();
+
+console.log(tareas);
