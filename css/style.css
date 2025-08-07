@@ -27,3 +27,40 @@ main{
 .state-create{
     background: rgb(41, 143, 184);
 }
+.form-editar{
+    width: 300px;
+    padding: 2px;
+    border : 2px solid blue;
+    border-radius: 10px;
+}
+.form-editar:focus{
+    outline: none;
+}
+#opciones{
+    width: 115px;
+    border-radius: 10px;
+    padding: 4px;
+}
+/*Media query para dispositivos mobiles*/
+@media (max-width: 768px){
+    .form-editar{
+        width: 360px;
+        padding: 5px;
+        margin: 0 5px;
+    }
+    #opciones{
+        width: 100%;
+        margin-top: 15px;
+    }
+}
+/*Media query para tablets*/
+@media(min-width: 601px) and (max-width: 1024px){
+    .form-editar{
+        position: relative;
+        right: 15px;
+    }
+    #opciones{
+        position: relative;
+        right: 12px;
+    }
+}

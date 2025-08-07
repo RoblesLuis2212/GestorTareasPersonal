@@ -3,6 +3,10 @@ const inputTarea = document.getElementById("inputTarea");
 const formTarea = document.getElementById("formTarea");
 const tareas = JSON.parse(localStorage.getItem("tareaKey")) || [];
 const tbody = document.getElementById("tablaTareas");
+const modalEditarTarea = new bootstrap.Modal(
+  document.getElementById("modalEditar")
+);
+let idTarea = null;
 
 //Funciones
 const obtenerFechayHoraActual = () => {
@@ -75,7 +79,9 @@ const agregarTarea = (itemTarea, fila) => {
                   <button class="btn btn-success">
                     <i class="bi bi-check-all"></i>
                   </button>
-                  <button class="btn btn-primary">
+                  <button class="btn btn-primary"
+                  onclick = "prepararTarea('${itemTarea.id}')"
+                  >
                     <i class="bi bi-pencil-square"></i>
                   </button>
                   <button class="btn btn-danger"
@@ -91,7 +97,7 @@ const agregarTarea = (itemTarea, fila) => {
 const guardarLocalStorage = () => {
   localStorage.setItem("tareaKey", JSON.stringify(tareas));
 };
-
+//Funcion para eliminar tareas de la tabla
 window.borrarTarea = (id) => {
   Swal.fire({
     title: "¿Estas seguro de eliminar la tarea?",
@@ -122,6 +128,16 @@ window.borrarTarea = (id) => {
     }
   });
 };
+window.prepararTarea = (id) => {
+  //Modificar el titulo del formulario
+  //Cargar input con los datos del formulario
+  const tareaSeleccionada = tareas.find((tarea) => tarea.id == id);
+  const inputModificar = document.querySelector(".inputModificarTarea");
+  inputModificar.value = tareaSeleccionada.descripcion;
+  idTarea = id;
+  modalEditarTarea.show();
+};
+
 //Agregamos manejadores de eventos
 formTarea.addEventListener("submit", crearTarea);
 mostrarTareas();
