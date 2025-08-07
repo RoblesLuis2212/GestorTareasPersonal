@@ -125,30 +125,31 @@
               aria-label="Close"
             ></button>
           </div>
-          <form>
+          <form class="formEditarTarea">
             <label class="m-3">Tarea:</label>
             <input type="text" class="form-editar inputModificarTarea" />
             <select name="" id="opciones">
               <option class="opcionesSeleccionadas" value="Por defecto">
                 Por Defecto
               </option>
-              <option value="En proceso">En Proceso</option>
+              <option value="en progreso">en progreso</option>
             </select>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Guardar Cambios
+              </button>
+            </div>
           </form>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-bs-dismiss="modal"
-            >
-              Close
-            </button>
-            <button type="button" class="btn btn-primary">
-              Guardar Cambios
-            </button>
-          </div>
         </div>
       </div>
+    </div>
     </div>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"

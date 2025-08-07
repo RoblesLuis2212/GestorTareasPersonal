@@ -6,6 +6,8 @@ const tbody = document.getElementById("tablaTareas");
 const modalEditarTarea = new bootstrap.Modal(
   document.getElementById("modalEditar")
 );
+const inputModificar = document.querySelector(".inputModificarTarea");
+const formEdicionTarea = document.querySelector(".formEditarTarea");
 let idTarea = null;
 
 //Funciones
@@ -42,6 +44,7 @@ const crearTarea = (e) => {
     descripcion: descripcion,
     estado: "creada",
     fecha: obtenerFechayHoraActual(),
+    ultima_actualizacion: obtenerFechayHoraActual(),
   };
   tareas.push(Nuevatarea);
   guardarLocalStorage();
@@ -74,9 +77,11 @@ const agregarTarea = (itemTarea, fila) => {
                   <div class="state ${claseEstado}"></div>
                 </td>
                 <td>${itemTarea.fecha}</td>
-                <td>${itemTarea.fecha}</td>
+                <td>${itemTarea.ultima_actualizacion}</td>
                 <td>
-                  <button class="btn btn-success">
+                  <button class="btn btn-success"
+                  onclick = "tareaCompletada('${itemTarea.id}')"
+                  >
                     <i class="bi bi-check-all"></i>
                   </button>
                   <button class="btn btn-primary"
@@ -132,14 +137,50 @@ window.prepararTarea = (id) => {
   //Modificar el titulo del formulario
   //Cargar input con los datos del formulario
   const tareaSeleccionada = tareas.find((tarea) => tarea.id == id);
-  const inputModificar = document.querySelector(".inputModificarTarea");
   inputModificar.value = tareaSeleccionada.descripcion;
   idTarea = id;
   modalEditarTarea.show();
+};
+const editarTarea = (e) => {
+  e.preventDefault(); //Evitamos que el formulario se cargue por defecto
+  const selectEstado = document.getElementById("opciones");
+  const opcionSeleccionada = selectEstado.value;
+  console.log(opcionSeleccionada);
+  //Obtenemos el indice del contacto
+  const indiceTarea = tareas.findIndex((tarea) => tarea.id == idTarea);
+  console.log(indiceTarea);
+  //Modificar el contacto
+  tareas[indiceTarea].descripcion = inputModificar.value;
+  tareas[indiceTarea].ultima_actualizacion = obtenerFechayHoraActual();
+  if (opcionSeleccionada === "Por defecto") {
+    tareas[indiceTarea].estado = "creada";
+  } else {
+    tareas[indiceTarea].estado = opcionSeleccionada;
+  }
+  //Actualizamos el local storage
+  guardarLocalStorage();
+  Swal.fire({
+    title: "Tarea actualizada correctamente!",
+    icon: "success",
+    draggable: true,
+  });
+  tbody.innerHTML = "";
+  mostrarTareas();
+  modalEditarTarea.hide();
+};
+
+window.tareaCompletada = (id) => {
+  const indiceTarea = tareas.findIndex((tarea) => tarea.id == id);
+  tareas[indiceTarea].estado = "completada";
+  tbody.innerHTML = "";
+  mostrarTareas();
+  guardarLocalStorage();
 };
 
 //Agregamos manejadores de eventos
 formTarea.addEventListener("submit", crearTarea);
 mostrarTareas();
+
+formEdicionTarea.addEventListener("submit", editarTarea);
 
 console.log(tareas);
