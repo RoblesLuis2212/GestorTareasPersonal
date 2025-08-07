@@ -146,10 +146,10 @@ const editarTarea = (e) => {
   const selectEstado = document.getElementById("opciones");
   const opcionSeleccionada = selectEstado.value;
   console.log(opcionSeleccionada);
-  //Obtenemos el indice del contacto
+  //Obtenemos el indice de la tarea
   const indiceTarea = tareas.findIndex((tarea) => tarea.id == idTarea);
   console.log(indiceTarea);
-  //Modificar el contacto
+  //Modificamos la tarea
   tareas[indiceTarea].descripcion = inputModificar.value;
   tareas[indiceTarea].ultima_actualizacion = obtenerFechayHoraActual();
   if (opcionSeleccionada === "Por defecto") {
